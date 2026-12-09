@@ -3,11 +3,11 @@ const fs = require('fs')
 require('process')
 
 const chartRepos = [
-  'ortelius/arangodb',
-  'ortelius/ortelius',
-  'ortelius/frontend',
-  'ortelius/osvdev-job',  
-  'ortelius/relscanner-job' 
+  'DeployHubProject/arangodb',
+  'DeployHubProject/ortelius',
+  'DeployHubProject/frontend',
+  'DeployHubProject/osvdev-job',  
+  'DeployHubProject/relscanner-job' 
 ]
 
 // Helper functions
@@ -20,9 +20,9 @@ async function get (url) {
 async function getChartEntries () {
   let sha = ''
 
-  sha = (await (await get('https://api.github.com/repos/ortelius/helmcharts/commits/main')).json()).sha
+  sha = (await (await get('https://api.github.com/repos/DeployHubProject/helmcharts/commits/main')).json()).sha
 
-  const url = 'https://raw.githubusercontent.com/ortelius/helmcharts/' + sha + '/charts/ortelius/Chart.yaml'
+  const url = 'https://raw.githubusercontent.com/DeployHubProject/helmcharts/' + sha + '/charts/ortelius/Chart.yaml'
   let parts = []
   let latest = ''
   let ver = ''
@@ -57,7 +57,7 @@ async function getChartEntries () {
         const dep = {}
         dep.name = latest.name
         dep.version = latest.version
-        dep.repository = 'https://ortelius.github.io/' + key + '/'
+        dep.repository = 'https://DeployHubProject.github.io/' + key + '/'
         latestChart.push(dep)
       })
     })
@@ -69,10 +69,10 @@ async function getChartEntries () {
 function createYamlOutput () {
   const output = yaml.dump({
     apiVersion: 'v2',
-    name: 'ortelius',
+    name: 'DeployHubProject',
     description: 'Post-Deployment Vulnerability Detection and AI Remediation',
-    home: 'https://ortelius.io',
-    icon: 'https://ortelius.github.io/helmcharts/ortelius.svg',
+    home: 'https://DeployHubProject.io',
+    icon: 'https://DeployHubProject.github.io/helmcharts/ortelius.svg',
     keywords: ['Vulnerability', 'Remediation', 'AI', 'SBOM'],
     type: 'application',
     version: chartVersion,
@@ -105,3 +105,4 @@ getChartEntries().then(() => {
     console.log(err)
   })
 })
+
