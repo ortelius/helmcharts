@@ -3,6 +3,39 @@ entries:
   DeployHubProject:
   - apiVersion: v2
     appVersion: 12.0.0
+    created: "2026-12-11T00:31:48.701172646Z"
+    dependencies:
+    - name: arangodb
+      repository: https://DeployHubProject.github.io/arangodb/
+      version: 12.0.9
+    - name: ortelius
+      repository: https://DeployHubProject.github.io/ortelius/
+      version: 12.0.13
+    - name: frontend
+      repository: https://DeployHubProject.github.io/frontend/
+      version: 12.0.52
+    - name: osvdev-job
+      repository: https://DeployHubProject.github.io/osvdev-job/
+      version: 12.0.7
+    - name: relscanner-job
+      repository: https://DeployHubProject.github.io/relscanner-job/
+      version: 12.0.18
+    description: Post-Deployment Vulnerability Detection and AI Remediation
+    digest: 6fc194d63dcc4e0cd0a8ae3130bc4f8ad53ab086c257c8584c2e05f6dbed77d7
+    home: https://DeployHubProject.io
+    icon: https://DeployHubProject.github.io/helmcharts/ortelius.svg
+    keywords:
+    - Vulnerability
+    - Remediation
+    - AI
+    - SBOM
+    name: DeployHubProject
+    type: application
+    urls:
+    - https://github.com/ortelius/helmcharts/releases/download/v12.0.504/DeployHubProject-12.0.504.tgz
+    version: 12.0.504
+  - apiVersion: v2
+    appVersion: 12.0.0
     created: "2026-12-10T03:29:35.023026124Z"
     dependencies:
     - name: arangodb
@@ -34,4 +67,4 @@ entries:
     urls:
     - https://github.com/ortelius/helmcharts/releases/download/v12.0.503/DeployHubProject-12.0.503.tgz
     version: 12.0.503
-generated: "2026-12-10T03:29:35.021173375Z"
+generated: "2026-12-11T00:31:48.699286187Z"
