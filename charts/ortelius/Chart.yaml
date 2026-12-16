@@ -9,7 +9,7 @@ keywords:
   - AI
   - SBOM
 type: application
-version: 12.0.525
+version: 12.0.526
 appVersion: 12.0.0
 dependencies:
   - name: arangodb
@@ -19,7 +19,7 @@ dependencies:
     version: 12.0.554
     repository: https://ortelius.github.io/ortelius/
   - name: frontend
-    version: 12.0.1692
+    version: 12.0.1693
     repository: https://ortelius.github.io/frontend/
   - name: osvdev-job
     version: 12.0.240
