@@ -42,11 +42,16 @@ async function getChartEntries () {
 
     const repoUrl = 'https://raw.githubusercontent.com/' + chartRepos[i] + '/' + sha + '/index.yaml'
 
+    const chartName = chartRepos[i].split('/')[1]
+
     await get(repoUrl).then(res => res.text()).then(data => {
       const parsedYaml = yaml.load(data)
       const entries = parsedYaml.entries
 
       Object.keys(entries).forEach(key => {
+        // The index can still list charts published under a repo's old name
+        if (key !== chartName) return
+
         latest = null
 
         Object.entries(entries[key]).forEach(entry => {
@@ -58,6 +63,8 @@ async function getChartEntries () {
         dep.name = latest.name
         dep.version = latest.version
         dep.repository = 'https://ortelius.github.io/' + key + '/'
+        // Keep the pre-rename name so 'ortelius:' values and app labels still match
+        if (key === 'backend') dep.alias = 'ortelius'
         latestChart.push(dep)
       })
     })
