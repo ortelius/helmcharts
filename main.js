@@ -4,7 +4,7 @@ require('process')
 
 const chartRepos = [
   'ortelius/arangodb',
-  'ortelius/ortelius',
+  'ortelius/backend',
   'ortelius/frontend',
   'ortelius/osvdev-job',  
   'ortelius/relscanner-job' 
