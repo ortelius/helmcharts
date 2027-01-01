@@ -9,7 +9,7 @@ keywords:
   - AI
   - SBOM
 type: application
-version: 12.0.639
+version: 12.0.640
 appVersion: 12.0.0
 dependencies:
   - name: arangodb
